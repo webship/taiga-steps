@@ -257,6 +257,10 @@ that cannot fail proves nothing.
 The logo is Taiga's own icon, `app/images/favicon.png` of taigaio/taiga-front at 6.10.3 (AGPL-3.0), unmodified;
 Simple Icons has no Taiga icon. The name and the mark are Taiga's. It names the platform the pack tests.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT (see `LICENSE`). Taiga's back end is MPL-2.0 and its front end AGPL-3.0: the pack drives a running site and

@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/taiga-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/taiga-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/taiga-steps) · [GitHub](https://github.com/webship/taiga-steps) · [Issues](https://github.com/webship/taiga-steps/issues) · [Releases](https://github.com/webship/taiga-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/taiga-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Taiga, the open-source agile project management platform, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what a Scrum project's work goes through:
@@ -135,6 +139,16 @@ npx cucumber-js tests/features/stories.feature   # one feature
 CUCUMBER_TAGS=@backlog npx cucumber-js           # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/taiga-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-taiga`](https://webship.co/docs/webship-workspace/1.0.x/plugins/taiga) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-taiga#install).
+
 ## Steps
 
 ### The backlog and its sprints
@@ -213,6 +227,19 @@ own step only.
 The site asks for each screen's saved settings of the person (its `user-storage`) and is answered 404 for each one not
 saved yet; the browser logs these as `Failed to load resource: … 404`, and webship-js's `javascript.mode` `warn` (the
 default of `cucumber.js`) lists them after a scenario without failing it. `WEBSHIP_JS_ERROR_IGNORE` leaves them out.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Taiga (the build makes them with its own tools).
+
+| User | Role in Taiga | What they can do |
+| --- | --- | --- |
+| `owner` | role Product Owner (project admin) | Project settings, backlog, members |
+| `member` | role Back | Works user stories and tasks |
+| `reader` | custom view-only role | Reads only |
+| `stranger` | (no membership) | Refused the project |
+
+Roles as Taiga documents them: https://github.com/taigaio/taiga-back/blob/main/taiga/projects/fixtures/initial_project_templates.json
 
 ## Test users
 
